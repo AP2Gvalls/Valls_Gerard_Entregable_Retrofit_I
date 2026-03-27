@@ -67,14 +67,14 @@ public class act1 extends AppCompatActivity {
                             + " · " + posts.size() + " posts carregats");
                     adapter = new PostAdapter(posts);
                     recyclerView.setAdapter(adapter);
-                } else {
-                    Toast.makeText(MainActivity.this, "Error en la resposta", Toast.LENGTH_SHORT).show();
+                } else {//per si falla
+                    Toast.makeText(act1.this, "Error en la resposta", Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
-            public void onFailure(Call<List<Post>> call, Throwable t) {
-                Toast.makeText(MainActivity.this, "Error de xarxa: " + t.getMessage(), Toast.LENGTH_LONG).show();
+            public void onFailure(Call<List<Post>> call, Throwable t) {//per si fala
+                Toast.makeText(act1.this, "Error de xarxa: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
